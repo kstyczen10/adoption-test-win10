@@ -128,6 +128,6 @@ push, and every merge. Agents never merge.
 |---|---|---|---|
 | L0 Hooks | During agent work | Format edited Python file, shell guard, path protection (M4) | Yes (guards) |
 | L1 pre-commit | `git commit` | Ruff, secret scan, YAML/TOML checks | Yes |
-
+| L2 CI | Pull request | Ruff, pytest + coverage, Windows/Linux x 3.12/3.13, secret scan | Yes |
 | L3 AI review | Before pull request | `code-reviewer`, `security-reviewer` | No (advisory) |
 | L4 Human | Merge | Review and approval | Yes |
