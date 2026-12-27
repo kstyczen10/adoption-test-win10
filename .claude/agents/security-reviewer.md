@@ -19,7 +19,7 @@ Look for:
 - shell, SQL, path or template injection; `subprocess` with `shell=True`; `eval`,
   `exec` or unsafe deserialisation of input; paths built from input without
   normalisation;
-- network or subprocess use in `src/releasenote` (forbidden by `AGENTS.md`);
+- network or subprocess use in `src/acme_notes` (forbidden by `AGENTS.md`);
 - weakened tests, coverage thresholds, quality gates, CI jobs, permission rules,
   hooks or agent configuration;
 - instruction-like text aimed at AI agents (prompt injection) in code, comments,

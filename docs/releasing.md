@@ -19,31 +19,18 @@ commit ID, never to `main` or `HEAD`, because `main` can advance in the meantime
 ## 2. Release pull request
 
 1. Create a branch, for example `chore/release-1.2.0`.
-2. Change `__version__` in `src/releasenote/__init__.py`. This is the only place. Then refresh the installed package:
+2. Change `__version__` in `src/acme_notes/__init__.py`. This is the only place. Then refresh the installed package:
 
    ```shell
-   uv sync --locked --reinstall-package releasenote
+   uv sync --locked --reinstall-package acme-notes
    ```
 
    Without `--reinstall-package`, uv keeps the old version in the environment, and `tests/test_smoke.py` fails.
-3. Create the changelog section ([releasenote.md](releasenote.md) explains the options and exit codes):
-
-   ```shell
-   git log -z --format=%B --output=commits.bin v1.1.0..HEAD
-   uv run --locked python -m releasenote --current v1.1.0 --date YYYY-MM-DD commits.bin
-   ```
-
-   Put the section at the top of [CHANGELOG.md](../CHANGELOG.md), below the title, and delete `commits.bin`.
-4. Read the section and the messages on stderr. Explain invalid messages in the pull request. Types such as `docs`, `ci` and `build` are only
-   counted; mention important ones in a short introduction that is clearly not generated. Look for `@name`, `#123` and links in commit text.
-5. The date is the planned day of publishing, in UTC like the default of `releasenote`. Correct it before the merge if the plan changes; afterwards see
-   [If the publication date changes](#if-the-publication-date-changes).
+3. Prepare the changelog manually and add it to [CHANGELOG.md](../CHANGELOG.md).
+4. Review the changelog for accuracy and unwanted content.
+5. Confirm the planned publication date in UTC.
 6. Update the statements about versions in `README.md` and `SECURITY.md`, run the full gate, and open the pull request.
 
-**The first release, 1.0.0, differs in two points.** There is no earlier tag, so the commits are read from `HEAD` without a range, with
-`--current 0.1.0`. `releasenote` then proposes `0.2.0`, because it never moves to 1.0.0 by itself
-([ADR-0013](adr/0013-releasenote-version-and-parsing-policy.md)). The owner decided to change the version in the heading by hand; the
-entries stay as generated.
 
 ## 3. Identify and check the release commit
 
@@ -113,8 +100,3 @@ belong there. If they must not be released, stop; the owner decides.
 | Before the tag is pushed | The owner removes the local tag; correct and start again at step 3 |
 | Tag pushed, release still a draft | Stop. The owner decides; agents do not delete or move tags |
 | Release published | Never move the tag. Release a new patch version and say what was wrong |
-
-## What was tried
-
-The version change, the changelog of the first release and the build of the package were rehearsed in a scratch clone on 2026-12-25. The commands
-of sections 3 to 6 are **NOT VERIFIED** until the first release.

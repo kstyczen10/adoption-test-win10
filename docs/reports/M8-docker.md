@@ -186,7 +186,7 @@ the required order. The reports of round 2 are in [M8-reviews/](M8-reviews/).
 
 **NOT VERIFIED:**
 
-- Every Docker command for Windows in [docker.md](../docker.md) (Docker Desktop was not installed).
+- Every Docker command for Windows in [docker.md](https://github.com/kstyczen10/ai-workflow-template/blob/d67b48ece738aa2250813ae71bc71c82e69511fd/docs/docker.md) (Docker Desktop was not installed).
 - Architectures other than `linux/amd64`, other container programs, macOS.
 - A Dependabot pull request for the base image. Its first run (51479690722, 2026-12-24) succeeded: it ignored uv as intended and found no newer base image [Verified].
 - Documented but untested: `-t` with a pipe, `-v` with a missing file, a reader that ends early.

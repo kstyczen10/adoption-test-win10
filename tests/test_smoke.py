@@ -3,14 +3,14 @@
 import re
 from importlib.metadata import version
 
-import releasenote
+import acme_notes
 
 SEMVER = re.compile(r"^\d+\.\d+\.\d+$")
 
 
 def test_version_is_semver() -> None:
-    assert SEMVER.match(releasenote.__version__)
+    assert SEMVER.match(acme_notes.__version__)
 
 
 def test_installed_metadata_matches_package_version() -> None:
-    assert version("releasenote") == releasenote.__version__
+    assert version("acme-notes") == acme_notes.__version__

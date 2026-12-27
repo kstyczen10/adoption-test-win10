@@ -1,11 +1,11 @@
 [project]
-name = "releasenote"
+name = "acme-notes"
 dynamic = ["version"]
-description = "Demo application of the AI Workflow Template: Conventional Commits to SemVer and changelog."
+description = "ACME Notes test application."
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
-authors = [{ name = "Krystian Styczeń" }]
+authors = [{ name = "ACME Notes Test" }]
 requires-python = ">=3.12"
 dependencies = []
 classifiers = [
@@ -28,7 +28,7 @@ requires = ["hatchling>=1.33.0"] # 1.27+ supports SPDX license expressions (PEP 
 build-backend = "hatchling.build"
 
 [tool.hatch.version]
-path = "src/releasenote/__init__.py"
+path = "src/acme_notes/__init__.py"
 
 [tool.ruff]
 line-length = 100
@@ -64,7 +64,7 @@ addopts = [
 ]
 
 [tool.coverage.run]
-source = ["releasenote"]
+source = ["acme_notes"]
 branch = true
 
 [tool.coverage.report]

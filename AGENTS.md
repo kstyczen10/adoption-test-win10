@@ -7,9 +7,9 @@ what is written here.
 
 ## Project
 
-`ai-workflow-template` is a reusable template for AI-assisted development. It is
-built milestone by milestone and demonstrated on a small demo package,
-`releasenote` (Conventional Commits to SemVer and changelog), in `src/releasenote/`.
+ACME Notes is a small Python application for normalizing note
+titles and rejecting empty titles. Its package is located in
+`src/acme_notes/`.
 
 ## Start or resume work
 
@@ -36,7 +36,6 @@ Do not start a milestone or task that the human has not approved.
 | Understand structure and agent roles | [docs/architecture.md](docs/architecture.md) |
 | Understand permissions and security limits | [docs/security-model.md](docs/security-model.md) |
 | Consider an MCP server (none is active) | [docs/mcp.md](docs/mcp.md) |
-| Adapt this template to another project | [docs/customization.md](docs/customization.md) |
 | Contribute, or explain how to | [CONTRIBUTING.md](CONTRIBUTING.md) |
 | Run or record a manual check | [docs/verification.md](docs/verification.md) |
 | Know why something was decided | [docs/adr/](docs/adr/) |
@@ -67,7 +66,7 @@ All of these must pass before a change is proposed for commit.
 
 - Python 3.12+, `src/` layout, type hints on public functions.
 - Ruff is the only linter and formatter; configuration is in `pyproject.toml` (line length 100).
-- `releasenote` uses the standard library only, and must not call subprocesses or the network.
+- `acme_notes` uses the standard library only, and must not call subprocesses or the network.
 - Prefer small pure functions; keep I/O at the edges.
 - English for code, comments, documentation and commit messages.
 
@@ -75,7 +74,7 @@ All of these must pass before a change is proposed for commit.
 
 - pytest; tests live in `tests/`. Tests must be deterministic: no network, no clock or
   randomness without control.
-- Coverage of `src/releasenote` must stay at or above 90% for lines and for branches, each
+- Coverage of `src/acme_notes` must stay at or above 90% for lines and for branches, each
   measured separately (`scripts/check_coverage.py`; the pytest gate checks the combined figure).
 - Assert behaviour, not just execution. Add tests for edge cases named in specs.
 - Never weaken a test, threshold or check to make a change pass; report the failure instead.

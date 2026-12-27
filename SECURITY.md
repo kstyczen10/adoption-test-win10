@@ -17,7 +17,7 @@ contact channel, without any details of the problem.
 Never include real credentials, tokens or personal data in a report. If a secret
 was exposed, revoke or rotate it first, then report.
 
-This is a template maintained on a best-effort basis; there is no guaranteed
+This is a test project maintained on a best-effort basis; there is no guaranteed
 response time.
 
 ## Supported versions
@@ -31,7 +31,7 @@ In scope:
 - agent configuration (`.claude/`, `AGENTS.md`, `CLAUDE.md`) that could let an agent
   read secrets, change history, merge, or reach the network without approval;
 - CI workflows, pre-commit configuration and dependency pinning;
-- the demo application `releasenote`.
+- the ACME Notes application.
 
 Out of scope: behaviour of Claude Code, GitHub, uv or other third-party tools
 themselves; report those to their maintainers.

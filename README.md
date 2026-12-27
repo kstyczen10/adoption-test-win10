@@ -1,72 +1,34 @@
-# ai-workflow-template
+# ACME Notes
 
-A template for AI-assisted development with Claude Code, in which people approve and tests decide.
+A small Python test application for normalizing note titles.
 
-[![CI](https://github.com/kstyczen10/ai-workflow-template/actions/workflows/ci.yml/badge.svg)](https://github.com/kstyczen10/ai-workflow-template/actions/workflows/ci.yml)
-
-> **Status:** milestones M0 to M9 of 10. There is no release yet; see the [roadmap](docs/roadmap.md) and the
-> [latest report](docs/reports/LATEST.md).
-
-## What this is
-
-Coding agents are fast, but they forget context, claim success too early and can run harmful commands. This repository shows one
-way to work with that. Every part except the optional MCP example is demonstrated on a small Python application, `releasenote`, which turns Conventional Commits
-into a version number and a changelog.
-
-| Part | What it does | Read |
-|---|---|---|
-| Spec-driven workflow | spec, plan, tasks, implementation, review, with four approval points for a person | [workflow](docs/workflow.md) |
-| Agent instructions | one short rule file for all agents; everything else is read on demand | [AGENTS.md](AGENTS.md), [context](docs/context-engineering.md) |
-| Permission rules | routine commands run, risky ones ask, destructive ones are denied | [security model](docs/security-model.md) |
-| Guard hooks | tested Python scripts that check shell commands and file paths | [security model](docs/security-model.md) |
-| Reviewer subagents | three read-only reviewers for code, security and tests | [agents](docs/agents.md) |
-| Skills | `/write-spec`, `/write-adr`, `/prepare-pr` | [workflow](docs/workflow.md) |
-| Quality gates | tests with line and branch coverage on Windows and Linux; Ruff, secret scan and container tests on Linux | [quality gates](docs/quality-gates.md) |
-| Decisions and reports | ADRs, and a report per milestone that separates verified from assumed | [ADRs](docs/adr/), [reports](docs/reports/) |
-| MCP (optional) | an inactive example; nothing is connected | [MCP](docs/mcp.md) |
+This repository contains no real user data.
 
 ## Quick start
 
-You need Git and [uv](https://docs.astral.sh/uv/).
+You need Git and uv.
 
-```shell
-git clone https://github.com/kstyczen10/ai-workflow-template.git
-cd ai-workflow-template
-uv run --locked pytest
-```
+    git clone https://github.com/kstyczen10/adoption-test-win10.git
+    cd adoption-test-win10
+    uv run --locked pytest
 
-The last command also creates the environment from the lockfile. The first run downloads the packages, and Python if needed. The tests
-took about two minutes on a Windows laptop; a few are skipped because they need Linux or Docker. If you want to commit, continue with
-[CONTRIBUTING.md](CONTRIBUTING.md).
+## Development
 
-## Use it for your own project
+- Follow [AGENTS.md](AGENTS.md).
+- Use the [development workflow](docs/workflow.md).
+- Run all [quality gates](docs/quality-gates.md).
+- See the [security policy](SECURITY.md).
 
-Follow [docs/customization.md](docs/customization.md). It covers renaming the package, replacing the demo, keeping or dropping Docker,
-adjusting permissions safely and setting up GitHub.
+## History
 
-## Work with Claude Code
-
-1. Start `claude` in the repository and accept the workspace only after you have read `.claude/settings.json` and `.claude/hooks/`. Hooks are
-   programs that run with your rights.
-2. Begin in plan mode with a small feature: `/write-spec <name>`.
-3. Approve the spec and the plan yourself. Agents have to ask before they commit or push, and merging is left to you. Permission rules back
-   this up for the usual forms of these commands, not for every possible one.
-
-Other agents can read `AGENTS.md`, but the permission rules, hooks, skills and subagents work only in Claude Code.
-
-## Limits
-
-- Rules and hooks reduce mistakes. **They are not a sandbox**; known gaps are listed in the [security model](docs/security-model.md#known-gaps).
-- Some checks need a person and are still open: [manual scenarios](docs/verification.md).
-- Reviews by subagents vary between runs and never replace a human review.
-- The template supports Python 3.12 and 3.13. Using it for another language was not tested.
+The original specifications, reports and ADRs document the template
+and are retained as examples.
 
 ## More documents
 
-- Demo application: [usage](docs/releasenote.md), [in a container](docs/docker.md)
-- Project: [requirements](docs/requirements.md), [architecture](docs/architecture.md), [roadmap](docs/roadmap.md), [specs](specs/README.md)
-- Taking part: [contributing](CONTRIBUTING.md), [security policy](SECURITY.md)
-- Releases: [changelog](CHANGELOG.md), [how a release is made](docs/releasing.md)
+- [Requirements](docs/requirements.md)
+- [Architecture](docs/architecture.md)
+- [Roadmap](docs/roadmap.md)
 
 ## License
 

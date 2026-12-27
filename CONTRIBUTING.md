@@ -1,6 +1,6 @@
 # Contributing
 
-Thank you for your interest. `ai-workflow-template` is maintained on a best-effort basis. For anything larger than a small fix,
+Thank you for your interest. `ACME Notes` is maintained on a best-effort basis. For anything larger than a small fix,
 open an issue first, so that nobody works on something that cannot be merged.
 
 **Security problems:** do not open an issue. Follow [SECURITY.md](SECURITY.md).
@@ -14,8 +14,7 @@ uv sync --locked
 uv run --locked pre-commit install
 ```
 
-The second command installs the Git hook, once per clone. Its first run downloads its tools and can take a few minutes. Docker is needed
-only for the container tests, which also run in CI. Claude Code is optional.
+The second command installs the Git hook, once per clone. Its first run downloads its tools and can take a few minutes. Claude Code is optional.
 
 ## Make a change
 
@@ -57,7 +56,3 @@ AI assistance is welcome and must be visible:
 - A person reviews and merges (squash merge). Expect questions about tests and about claims that are not verified.
 
 By contributing, you agree that your contribution is licensed under the [MIT License](LICENSE).
-
-## Use the template for your own project
-
-That needs no contribution here. See [docs/customization.md](docs/customization.md).

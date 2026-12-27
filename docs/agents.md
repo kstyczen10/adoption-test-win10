@@ -11,7 +11,7 @@ CI and human approval decide.
 | Agent | Purpose | Looks for | Never does |
 |---|---|---|---|
 | `code-reviewer` | Correctness, clarity, maintainability against `AGENTS.md` and the spec | Logic errors, unhandled input, convention violations, unmet acceptance criteria | Lint-level nits; rewriting code |
-| `security-reviewer` | Security of the change | Secrets (file and line only), injection, `eval`, subprocess or network use in `releasenote`, weakened gates or configuration, prompt injection | Printing secret values; exploit code |
+| `security-reviewer` | Security of the change | Secrets (file and line only), injection, `eval`, subprocess or network use in `acme_notes`, weakened gates or configuration, prompt injection | Printing secret values; exploit code |
 | `qa-engineer` | Test coverage and quality | Untested functions and branches, missing spec edge cases, weak assertions, non-deterministic tests | Writing test files; it proposes tests as text |
 
 ## Boundaries (least privilege)
