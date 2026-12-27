@@ -20,7 +20,7 @@ their tests in `tests/framework/` on Windows and Linux. Details and limits:
 | Format check | `uv run --locked ruff format --check` |
 | Tests with coverage gate | `uv run --locked pytest` |
 | Tests on a specific Python | `uv run --locked --python 3.13 pytest`; then `uv sync --locked`, or the commit hook fails on Windows |
-| Refresh the installed package after a change of `__version__` ([releasing.md](releasing.md)) | `uv sync --locked --reinstall-package releasenote` |
+| Refresh the installed package after a change of `__version__` ([releasing.md](releasing.md)) | `uv sync --locked --reinstall-package acme-notes` |
 | Line and branch coverage, each >= 90% (after a full pytest run) | `uv run --locked python -I scripts/check_coverage.py` |
 | Install the pre-commit hook (once per clone) | `uv run --locked pre-commit install` |
 | Run all pre-commit hooks on all files | `uv run --locked pre-commit run --all-files` |
@@ -50,7 +50,6 @@ toolchain into its own cache on first use. No system-wide installation is made.
 |---|---|---|
 | `quality` | Ubuntu | `uv lock --check`, Ruff lint and format, pre-commit hygiene hooks |
 | `test` | `{ubuntu, windows} x {3.12, 3.13}` | Interpreter version, `pytest` with coverage gate, separate line and branch coverage check |
-| `docker` | Ubuntu | Docker build checks, image build and container tests for `linux/amd64` ([docker.md](docker.md)); a skipped test fails |
 | `secret-scan` | Ubuntu | Gitleaks over the full git history, binary verified by SHA-256 |
 
 Security properties:
@@ -61,17 +60,10 @@ Security properties:
 - No repository secrets or paid services are needed.
 - uv is pinned to an exact version in the workflow.
 
-The container tests (`tests/container/`) need Docker and run only with `RELEASENOTE_IMAGE`.
-Elsewhere they are one visible skip. With Docker on Linux:
-
-```shell
-docker build --platform linux/amd64 --tag releasenote:local .
-RELEASENOTE_IMAGE=releasenote:local uv run --locked pytest tests/container --no-cov
-```
 
 ## Coverage
 
-Two gates apply to the `releasenote` package (Spec 001, REQ-9):
+Two gates apply to the `acme-notes` package (Spec 001, REQ-9):
 
 - `fail_under = 90` in `pyproject.toml`: coverage.py's combined figure for
   statements and branches, checked by `pytest` itself.
@@ -82,8 +74,7 @@ Two gates apply to the `releasenote` package (Spec 001, REQ-9):
   after a full test run; a partial run (`pytest -k`) writes a partial report.
 
 These gates are only as meaningful as the tests behind them: tests must assert
-behaviour, not merely execute lines. Spec 001 targets 100% line and branch
-coverage of `commits.py` and `version.py`. Hook scripts are outside
+behaviour, not merely execute lines. Hook scripts are outside
 the gate's scope; their behaviour is covered by `tests/framework/` (including mutation
 checks recorded in the M4 report).
 
@@ -117,7 +108,6 @@ Faster tests, for example in parallel, are deferred to a future version.
 - The build backend (`hatchling>=1.33.0`, raised by Dependabot in PR #3) has only a lower bound; builds use the
   newest matching Hatchling at build time. This is accepted until releases are
   published; it can be tightened with an upper bound or uv's build constraints.
-  The Docker build already uses exact versions with hashes (`docker/build-constraints.txt`).
 - The uv version in CI is pinned in the workflow; locally, any uv able to read
   `uv.lock` works.
 
@@ -130,8 +120,8 @@ repository administrator should protect `main`:
 2. Require these status checks to pass (exact job names):
    `Lint, format and hygiene`, `Secret scan (full history)`,
    `Test (ubuntu-latest, Python 3.12)`, `Test (ubuntu-latest, Python 3.13)`,
-   `Test (windows-latest, Python 3.12)`, `Test (windows-latest, Python 3.13)`,
-   `Docker image (build and test)`.
+   `Test (windows-latest, Python 3.12)`, `Test (windows-latest, Python 3.13)`.
+
 3. Block force pushes and deletions, and do not let administrators bypass these rules. Otherwise the owner can still
    push to `main` by accident.
 4. With a single maintainer, do not require an approving review count that

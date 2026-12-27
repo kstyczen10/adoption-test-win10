@@ -14,7 +14,7 @@ milestone; see [roadmap.md](roadmap.md) for what exists today.
 ## Target repository layout
 
 ```
-ai-workflow-template/
+adoption-test-win10/
 ├── AGENTS.md                    # [CONVENTION] cross-agent instructions, source of truth   (M2)
 ├── CLAUDE.md                    # [NATIVE] short; first line imports AGENTS.md (verified)  (M2)
 ├── README.md
@@ -24,8 +24,8 @@ ai-workflow-template/
 ├── pyproject.toml               # project metadata + Ruff, pytest, coverage config          (M0)
 ├── uv.lock                                                                                  (M0)
 ├── .pre-commit-config.yaml                                                                  (M1)
-├── Dockerfile, .dockerignore    # container image; build context is an allowlist            (M8)
-├── docker/                      # pinned build packages with hashes                         (M8)
+
+
 ├── .claude/
 │   ├── settings.json            # [NATIVE] permissions (M3) and hook registration (M4)     (M3, M4)
 │   ├── agents/                  # [NATIVE] subagents                                        (M6)
@@ -39,16 +39,15 @@ ai-workflow-template/
 │   ├── context-engineering.md   # context layers, loading rules, resuming work             (M2)
 │   ├── security-model.md        # permission policy, known gaps, verification              (M3)
 │   ├── mcp.md                   # optional MCP: data, trust, how to start the example      (M9)
-│   ├── customization.md         # how to adapt the template to another project             (M9)
 │   ├── verification.md          # manual scenarios and their results                       (M9, M10)
 │   ├── adr/                     # Architecture Decision Records                             (M0+)
 │   ├── reports/                 # [CONVENTION] milestone reports + LATEST.md (ADR-0006)     (M0+)
 │   └── ...                      # workflow, context engineering, security model, agents     (M2+)
 ├── specs/                       # [CONVENTION] Spec-Driven Development                      (M5)
-├── src/releasenote/             # demo application (src layout)                             (M0, M7)
+├── src/acme_notes/             # demo application (src layout)                             (M0, M7)
 └── tests/
     ├── test_*.py                # demo application, instructions, settings, documents       (M0+)
-    ├── container/               # tests of the container image, only in CI                  (M8)
+
     └── framework/               # tests of hooks and configuration                          (M4)
 ```
 
@@ -63,30 +62,13 @@ Key layout decisions:
 - **MCP is an example file**, not an active `.mcp.json`, so cloning the template
   does not configure any external server ([mcp.md](mcp.md), [ADR-0016](adr/0016-optional-mcp-policy.md)).
 
-## Demo application `releasenote`
+## Application: ACME Notes
 
-Built in M7 through specs `001-commits-semver` and `002-changelog-cli`
-([ADR-0003](adr/0003-demo-application-releasenote.md)). The core is pure functions
-with no I/O; only the CLI of Spec 002 reads input and writes output.
+The application normalizes note titles and rejects empty titles.
 
-| Module | Spec | Purpose |
-|---|---|---|
-| `src/releasenote/commits.py` | 001 | Parse one Conventional Commits message; analyse a list into a release level |
-| `src/releasenote/version.py` | 001 | Parse, format and bump Semantic Versioning versions |
-| `src/releasenote/messages.py` | 002 | Decode the input bytes and split them into messages (pure) |
-| `src/releasenote/rendering.py` | 002 | Escape commit text and render the Markdown section (pure) |
-| `src/releasenote/cli.py`, `__main__.py` | 002 | The command: options, reading, clock, diagnostics, writing, exit codes |
-| `scripts/check_coverage.py` | 001 | Enforce line and branch coverage separately (CI) |
-
-Rules that come from the official specifications and the deliberate restrictions
-of this application are kept apart: see
-[ADR-0013](adr/0013-releasenote-version-and-parsing-policy.md) (parsing and versions),
-[ADR-0014](adr/0014-changelog-rendering-and-cli-policy.md) (changelog and command) and
-the source labels in the two specs.
-
-The container image (M8, spec `003-docker-image`) adds only the installed package to a pinned
-Python base image and runs as a non-root user: [docker.md](docker.md),
-[ADR-0015](adr/0015-container-image-policy.md).
+- `src/acme_notes/notes.py` contains the application logic.
+- `tests/test_notes.py` verifies its behaviour.
+- The application has no runtime dependencies.
 
 ## Agent roles
 
@@ -146,6 +128,6 @@ push, and every merge. Agents never merge.
 |---|---|---|---|
 | L0 Hooks | During agent work | Format edited Python file, shell guard, path protection (M4) | Yes (guards) |
 | L1 pre-commit | `git commit` | Ruff, secret scan, YAML/TOML checks | Yes |
-| L2 CI | Pull request | Ruff, pytest + coverage, Windows/Linux x 3.12/3.13 matrix, Docker build, secret scan | Yes |
+| L2 CI | Pull request | Ruff, pytest + coverage, Windows/Linux x 3.12/3.13, secret scan | Yes |
 | L3 AI review | Before pull request | `code-reviewer`, `security-reviewer` | No (advisory) |
 | L4 Human | Merge | Review and approval | Yes |

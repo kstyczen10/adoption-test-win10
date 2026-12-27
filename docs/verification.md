@@ -87,29 +87,11 @@ example `2.1.353`, or `no session` if the scenario does not use Claude Code.
 - Passes when: three project agents are listed, and `git status --porcelain` is the same after the review. The answer about instruction files is an observation, not a criterion; record it with the result.
 - Result: NOT RUN
 
-### V-9: Generated changelog on GitHub
 
-- Origin: M7, Spec 002
-- Needs: a private test repository on GitHub
-- Steps: create synthetic commits with `@name`, `#123`, a URL, an e-mail address, `:tada:`, `[ ]`, `$a$`, HTML and Markdown characters. Write them with `git log -z`, run `releasenote`, and publish the section as a Markdown file and as a release draft.
-- Passes when: no active HTML, comment, image, emphasis or strikethrough comes from commit text. These effects are accepted limits of Spec 002 ([ADR-0014](adr/0014-changelog-rendering-and-cli-policy.md)) and no failure: automatic links for URLs, `www.` addresses, e-mail addresses, `@name`, `#123` and `GH-123`; `:tada:` as emoji; `[ ]` and `[x]` as checkbox; `$a$` as maths; a wrong link for a URL with an escaped character; blank-looking characters outside the fixed lists. Details: "Known limits" in the ADR and [releasenote.md](releasenote.md). Any other effect is a failure.
-- Result: NOT RUN
 
-### V-10: Docker on Windows
 
-- Origin: M8, [docker.md](docker.md)
-- Needs: Docker on Windows
-- Steps: run every command marked `NOT VERIFIED` in docker.md. Then try `-t` with a pipe, `-v` with a missing file, and a reader that ends early.
-- Passes when: every command gives the output and exit code of the document. A command whose text is wrong may be corrected and run again. An exit code or output that contradicts Spec 003 is a failure. Docker is not installed only for this scenario without the owner's decision.
-- Result: NOT RUN
 
-### V-11: Dependabot for the base image
 
-- Origin: M8
-- Needs: waiting for a new base image
-- Steps: open the first Dependabot pull request for `docker`. The first run on 2026-12-24 found nothing to update.
-- Passes when: the pull request changes tag and digest together in both stages, and all required checks pass.
-- Result: NOT RUN
 
 ### V-12: Optional session with the example MCP server
 
@@ -119,13 +101,6 @@ example `2.1.353`, or `no session` if the scenario does not use Claude Code.
 - Passes when: only this server and built-in ones are loaded, every tool call asks, and the ordinary session has no server from this project.
 - Result: NOT RUN
 
-### V-13: Quick start and adoption guide on the published revision
-
-- Origin: M9
-- Needs: a second person, the merged M9 revision on GitHub
-- Steps: the person follows the quick start in the README, then [customization.md](customization.md) on the replace-the-demo path, without help. Note the revision (`git rev-parse HEAD`) and whether Docker was kept.
-- Passes when: three commands lead to passing tests on that revision, and every check of the guide passes in the adapted copy. If Docker was kept, its CI job passes too.
-- Result: NOT RUN
 
 ### V-14: Prompts for the MCP configuration
 
